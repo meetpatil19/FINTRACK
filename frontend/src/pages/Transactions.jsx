@@ -1,5 +1,6 @@
 import { useState } from "react";
 import api from "../api";
+import ReceiptScanner from "../components/ReceiptScanner";
 
 const CATEGORIES = ["Food", "Travel", "Bills", "Shopping", "Health", "Salary", "Freelance", "Other"];
 
@@ -39,6 +40,15 @@ export default function Transactions({ transactions, refreshData }) {
     <div>
       <div className="card" style={{ marginBottom: 22 }}>
         <h3 style={{ marginBottom: 14 }}>Add Transaction</h3>
+        <ReceiptScanner
+          onScanResult={({ amount, date }) => {
+            setForm((prev) => ({
+              ...prev,
+              ...(amount ? { amount } : {}),
+              ...(date ? { transaction_date: date } : {}),
+            }));
+          }}
+        />
         <form className="form-grid" onSubmit={handleAdd}>
           <div>
             <label>Type</label>

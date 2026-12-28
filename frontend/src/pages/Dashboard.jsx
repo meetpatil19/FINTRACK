@@ -9,6 +9,7 @@ import {
   Pie,
   Cell,
 } from "recharts";
+import AIInsightsCard from "../components/AIInsightsCard";
 
 const COLORS = ["#10b981", "#38bdf8", "#f59e0b", "#ef4444", "#a855f7", "#ec4899"];
 
@@ -41,6 +42,8 @@ export default function Dashboard({ transactions, budgets, goals }) {
 
   return (
     <div>
+      <AIInsightsCard transactions={transactions} goals={goals} />
+
       <div className="stats-grid">
         <div className="card">
           <div className="stat-label">Total Balance</div>
