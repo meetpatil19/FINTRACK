@@ -13,6 +13,8 @@
 - **Goals:** Savings goals with custom contribution inputs and completion tracking.
 - **Reports:** Visual analytics and one-click **CSV Export**.
 - **UI & Experience:** Dynamic dark/light mode toggle (with persistence), ultra-glassmorphism styling, smooth page transitions, and a mobile bottom navigation bar.
+- **AI Spending Insights:** Rule-based dashboard banner that analyzes week-over-week category spikes, savings health, and goal completion forecasts.
+- **Receipt Scanner (OCR):** Client-side bill scanning using Tesseract.js to auto-fill transaction amounts and dates from uploaded receipt images.
 
 ---
 
@@ -32,15 +34,27 @@ FINTRACK/
 │   ├── middleware/
 │   ├── routes/
 │   ├── db.js
-│   ├── server.js
-│   └── package.json
+│   ├── package.json
+│   └── server.js
 ├── frontend/
 │   ├── public/
+│   │   ├── ASSETS/
+│   │   ├── favicon.svg
+│   │   └── icons.svg
 │   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   │   ├── AIInsightsCard.jsx
+│   │   │   └── ReceiptScanner.jsx
 │   │   ├── pages/
 │   │   ├── api.js
+│   │   ├── App.css
 │   │   ├── App.jsx
-│   │   └── index.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── .gitignore
+│   ├── .oxlintrc.json
+│   ├── index.html
 │   └── package.json
 ├── .gitignore
 └── README.md
