@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { LayoutDashboard, ArrowLeftRight, Wallet, Target, BarChart3, LogOut, Sun, Moon } from "lucide-react";
 import api from "./api";
 import AuthPage from "./Pages/AuthPage";
+import About from "./pages/About";
 import Dashboard from "./pages/Dashboard";
 import Transactions from "./pages/Transactions";
 import Budgets from "./pages/Budgets";
