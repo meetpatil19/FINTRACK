@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
-import { LayoutDashboard, ArrowLeftRight, Wallet, Target, BarChart3, LogOut, Sun, Moon } from "lucide-react";
+import { LayoutDashboard, ArrowLeftRight, Wallet, Target, BarChart3, Info, LogOut, Sun, Moon } from "lucide-react";
 import api from "./api";
-import AuthPage from "./Pages/AuthPage";
+import AuthPage from "./pages/AuthPage";
 import About from "./pages/About";
 import Dashboard from "./pages/Dashboard";
 import Transactions from "./pages/Transactions";
@@ -110,6 +110,12 @@ export default function App() {
           >
             <BarChart3 size={18} /> Reports
           </button>
+          <button
+            className={`nav-item ${tab === "about" ? "active" : ""}`}
+            onClick={() => setTab("about")}
+          >
+            <Info size={18} /> About
+          </button>
         </div>
         <button className="nav-item" onClick={handleLogout}>
           <LogOut size={18} /> Logout
@@ -146,6 +152,7 @@ export default function App() {
           {tab === "reports" && (
             <Reports transactions={transactions} budgets={budgets} goals={goals} />
           )}
+          {tab === "about" && <About />}
         </div>
       </main>
     </div>
